@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:todo/controller/add_task_controller.dart';
 import 'package:todo/data/enum/priority.dart';
@@ -18,6 +19,7 @@ class AddTask extends StatefulWidget {
 class _AddTaskState extends State<AddTask> {
   @override
   Widget build(BuildContext context) {
+    AddTaskController.priorityLevel = Priority.low;
     return Scaffold(
       extendBodyBehindAppBar: false,
       backgroundColor: Color(0xfff9fafb),
@@ -51,10 +53,14 @@ class _AddTaskState extends State<AddTask> {
                       label: "Task Title",
                       color: Colors.black,
                       fontWeight: .w500,
-                      fontSize: 17.sp,
+                      fontSize: 17.spMin,
                     ),
                     10.verticalSpace,
                     CustomTextFormField(
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(RegExp("[a-zA-Z]")),
+                        LengthLimitingTextInputFormatter(50),
+                      ],
                       controller: AddTaskController.titleController,
                       hintText: "Enter task title",
                       validator: (value) =>
@@ -65,7 +71,7 @@ class _AddTaskState extends State<AddTask> {
                       label: "Due Dates",
                       color: Colors.black,
                       fontWeight: .w500,
-                      fontSize: 17.sp,
+                      fontSize: 17.spMin,
                     ),
                     10.verticalSpace,
 
@@ -82,7 +88,7 @@ class _AddTaskState extends State<AddTask> {
                       label: "Priority Level",
                       color: Colors.black,
                       fontWeight: .w500,
-                      fontSize: 17.sp,
+                      fontSize: 17.spMin,
                     ),
 
                     10.verticalSpace,

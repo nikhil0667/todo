@@ -28,7 +28,7 @@ class CustomTextButton extends StatelessWidget {
         color: color ?? Colors.black,
         fontWeight: FontWeight.w600,
         textDecoration: textDecoration ?? TextDecoration.underline,
-        fontSize: 18.sp,
+        fontSize: 18.spMin,
       ),
     );
   }

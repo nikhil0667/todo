@@ -1,3 +1,5 @@
+
+
 class FormValidators {
   static String? userNameValidator(String? value) {
     if (value == null || value.trim().isEmpty) {
@@ -112,6 +114,9 @@ class FormValidators {
   static String? blankValidator(String? value) {
     if (value!.isEmpty) {
       return "Please fill this field";
+    }
+    if (value.length < 3) {
+      return "title must be 3 or more";
     }
     return null;
   }

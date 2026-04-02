@@ -1,15 +1,20 @@
+import 'package:flutter/cupertino.dart';
 import 'package:mobx/mobx.dart';
 import 'package:todo/data/model/task_model.dart';
+import 'package:todo/utils/message.dart';
 
 part 'add_task_store.g.dart';
 
 class AddTaskStore = _AddTaskStore with _$AddTaskStore;
 
-var taskStore = AddTaskStore();
+final taskStore = AddTaskStore();
 
 abstract class _AddTaskStore with Store {
   @observable
   ObservableList<TaskModel> taskList = ObservableList();
+
+  @computed
+  int get totalTask => taskList.length;
 
   @action
   void addTask(TaskModel task) {
@@ -23,12 +28,28 @@ abstract class _AddTaskStore with Store {
 
   @action
   void changeStatus(int index) {
-    print("Index $index");
-    print("Before ${taskList[index].completed}");
-
     taskList[index].toggle();
-    print("Status ${taskList[index].completed}");
-    taskList[index] = taskList[index];
-    print("Status 1 ${taskList[index].completed}");
+    taskList = ObservableList.of(taskList);
+  }
+
+  @action
+  void removeTask(int index, BuildContext context) {
+    taskList.removeAt(index);
+    Message.showMessage(context, "Task Deleted");
+  }
+
+  void setupAutorun() {
+    autorun((_) {
+      print("Total Count  :- $totalTask");
+      print("Total: ${taskList.length}");
+      print("Completed: ${taskList.where((e) => e.completed).length}");
+    });
+  }
+
+  void setupReaction(BuildContext context) {
+    reaction<int>((_) => taskList.length, (count) {
+      Message.showMessage(context, "Completed tasks: $count");
+      print("Completed tasks: $count");
+    });
   }
 }

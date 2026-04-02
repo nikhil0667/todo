@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:todo/controller/add_task_store.dart';
+import 'package:todo/utils/colors/color.dart';
 
 import '../../data/enum/priority.dart';
 import 'custom_text.dart';
@@ -33,9 +34,14 @@ class ListItem extends StatelessWidget {
         crossAxisAlignment: .start,
         children: [
           Checkbox(
+            activeColor: AppColor.primaryColor,
+            checkColor: Colors.white,
+
+            side: BorderSide(color: AppColor.primaryColor, width: 2),
             value: item.completed,
             onChanged: (value) {
               taskStore.changeStatus(index);
+              // AddTaskService.removeTask(index, context);
             },
           ),
           // Icon(Icons.check_box_outline_blank),
@@ -46,7 +52,9 @@ class ListItem extends StatelessWidget {
 
             children: [
               CustomText(
-                textDecoration: item.completed?TextDecoration.lineThrough:TextDecoration.none,
+                textDecoration: item.completed
+                    ? TextDecoration.lineThrough
+                    : TextDecoration.none,
                 label: item.title,
                 color: Colors.black,
                 fontSize: 20,
@@ -63,7 +71,7 @@ class ListItem extends StatelessWidget {
                         CustomText(
                           label: item.date,
                           color: Colors.black,
-                          fontSize: 14.sp,
+                          fontSize: 14.spMin,
                         ),
                       ],
                     ),
@@ -75,7 +83,7 @@ class ListItem extends StatelessWidget {
                           item.priority.name.substring(0, 1).toUpperCase() +
                           item.priority.name.substring(1),
                       color: color,
-                      fontSize: 14.sp,
+                      fontSize: 14.spMin,
                     ),
                     color: color,
                   ),

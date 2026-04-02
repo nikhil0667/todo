@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../utils/constant/app_fonts.dart';
@@ -16,6 +17,7 @@ class CustomTextFormField extends StatelessWidget {
   final IconData? suffixIcon;
   final void Function()? onTap;
   final bool? readOnly;
+  final List<TextInputFormatter>? inputFormatters;
 
   const CustomTextFormField({
     super.key,
@@ -24,6 +26,7 @@ class CustomTextFormField extends StatelessWidget {
     this.onTap,
     this.suffixIcon,
     this.prefixIcon,
+    this.inputFormatters,
     this.hintColor,
     this.maxLength,
     this.validator,
@@ -45,8 +48,10 @@ class CustomTextFormField extends StatelessWidget {
       controller: controller,
       autovalidateMode: AutovalidateMode.onUserInteraction,
       validator: validator,
+      onTapOutside: (event) => FocusManager.instance.primaryFocus?.unfocus(),
       maxLines: maxLines ?? 1,
       readOnly: readOnly ?? false,
+      inputFormatters: inputFormatters ?? [],
       decoration: InputDecoration(
         hintText: hintText,
 

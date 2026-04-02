@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:todo/controller/add_task_store.dart';
 import 'package:todo/utils/colors/color.dart';
 import 'package:todo/utils/constant/app_pages.dart';
 import 'package:todo/utils/constant/app_route.dart';
@@ -13,6 +14,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    taskStore.setupReaction(context); taskStore.setupAutorun();
     return ScreenUtilInit(
       designSize: const Size(436, 972),
       builder: (context, child) {

@@ -46,7 +46,7 @@ class CustomButton extends StatelessWidget {
               label,
               style: TextStyle(
                 color: Colors.white,
-                fontSize: 18.sp,
+                fontSize: 18.spMin,
                 fontWeight: FontWeight.w400,
               ),
             ),
