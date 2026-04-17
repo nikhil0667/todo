@@ -3,12 +3,18 @@ import 'package:todo/utils/constant/app_hive_key.dart';
 
 import '../model/Posts.dart';
 
-class HiveUserService {
-  static final box = Hive.box<Posts>(AppHiveKey.post);
+class HivePostService {
+  static final box = Hive.box<Posts>(AppHiveKey.postHiveBox);
 
   static void addPosts(List<Posts> post) {
     box.addAll(post);
+  }
 
-    print("List get Local Storge : - ${box.values.toList().length}");
+  static Future<void> clearAllPosts() async {
+    await box.clear();
+  }
+
+  static List<Posts> getAllPosts() {
+    return box.values.toList();
   }
 }

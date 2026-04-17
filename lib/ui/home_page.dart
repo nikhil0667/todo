@@ -3,26 +3,40 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:todo/controller/add_task_store.dart';
+import 'package:todo/store/add_task_store.dart';
 import 'package:todo/utils/colors/color.dart';
 import 'package:todo/utils/constant/app_route.dart';
 import 'package:todo/widget/common/custom_text.dart';
 import 'package:todo/widget/common/list_item.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
   @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage>
+    with SingleTickerProviderStateMixin {
+  @override
   Widget build(BuildContext context) {
-    print("Build Called");
+    double width = MediaQuery.of(context).size.width;
+
+    double maxWidth = width < 600
+        ? width
+        : width < 1024
+        ? 600
+        : 700;
+
     return Scaffold(
       backgroundColor: Color(0xfff9fafb),
 
-      body: Observer(
-        builder: (BuildContext context) {
-          print("OBSERVER ARE CALL");
-          return showTask();
-        },
+      body: SafeArea(
+        child: Observer(
+          builder: (BuildContext context) {
+            return showTask(maxWidth);
+          },
+        ),
       ),
       floatingActionButton: addTaskButton(context),
     );
@@ -31,62 +45,65 @@ class HomePage extends StatelessWidget {
   Widget addTaskButton(BuildContext context) {
     return FloatingActionButton(
       shape: RoundedRectangleBorder(borderRadius: .circular(50)),
-      onPressed: () => Navigator.pushNamed(context, AppRoute.addTask),
+      onPressed: () => Navigator.pushNamed(context, AppRoute.postDetails),
       backgroundColor: AppColor.primaryColor,
 
       child: Icon(Icons.add, color: Colors.white),
     );
   }
 
-  Widget showTask() {
+  Widget showTask(double width) {
     var totalTask = taskStore.taskList.isNotEmpty
         ? taskStore.taskList.length
         : 0;
     var completedTask = 0;
-    taskStore.taskList.forEach((element) {
+    for (var element in taskStore.taskList) {
       if (element.completed) {
         completedTask += 1;
       }
-    });
-    return Column(
-      mainAxisSize: .max,
-      mainAxisAlignment: taskStore.taskList.isEmpty
-          ? MainAxisAlignment.center
-          : .start,
-      children: [
-        AppBar(
-          backgroundColor: Colors.white,
-          title: Column(
-            crossAxisAlignment: .start,
-            children: [
-              CustomText(
-                label: "Tasks",
-                color: Colors.black,
-                fontSize: 20,
-                fontWeight: FontWeight.w500,
-              ),
+    }
+    return Center(
+      child: SizedBox(
+        width: width,
+        child: Column(
+          mainAxisSize: .max,
+          crossAxisAlignment: .start,
+          mainAxisAlignment: taskStore.taskList.isEmpty
+              ? MainAxisAlignment.center
+              : .start,
+          children: [
+            Column(
+              crossAxisAlignment: .start,
+              children: [
+                CustomText(
+                  label: "Tasks",
+                  color: Colors.black,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w500,
+                ),
 
-              CustomText(
-                label:
-                    "Total Task : $totalTask    Completed Task : $completedTask",
-                color: Colors.black,
-                fontSize: 14.spMin,
-              ),
-            ],
-          ),
+                CustomText(
+                  label:
+                      "Total Task : $totalTask    Completed Task : $completedTask",
+                  color: Colors.black,
+                  fontSize: 14.spMin,
+                ),
+              ],
+            ),
+            taskStore.taskList.isEmpty
+                ? Expanded(child: Center(child: emptyDataWidget()))
+                : ListView.builder(
+                    shrinkWrap: true,
+                    padding: EdgeInsets.symmetric(vertical: 20),
+                    itemCount: taskStore.taskList.length,
+
+                    itemBuilder: (context, index) {
+                      return ListItem(index: index, width: width);
+                    },
+                  ),
+          ],
         ),
-        taskStore.taskList.isEmpty
-            ? Expanded(child: Center(child: emptyDataWidget()))
-            : ListView.builder(
-                shrinkWrap: true,
-                padding: EdgeInsets.symmetric(vertical: 20),
-                itemCount: taskStore.taskList.length,
-
-                itemBuilder: (context, index) {
-                  return ListItem(index: index);
-                },
-              ),
-      ],
+      ),
     );
   }
 

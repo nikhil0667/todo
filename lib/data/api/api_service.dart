@@ -1,27 +1,23 @@
-import 'dart:developer';
-import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:todo/data/apiService/dio_handler.dart';
 
-import '../model/Users.dart';
+import '../model/Posts.dart';
+
 
 class ApiService {
-  static final Dio dioHandler = DioHandler().dio;
+  final Dio dio;
 
-  static Future<List<Users>> getPosts() async {
-    try {
-      final response = await dioHandler.get("/posts");
+  ApiService(this.dio);
+
+  Future<List<Posts>> getPosts() async {
+
+      final response = await dio.get("/posts");
 
       if (response.statusCode == 200) {
-        return (response.data as List).map((e) => Users.fromJson(e)).toList();
+        return (response.data as List).map((e) => Posts.fromJson(e)).toList();
       } else {
         return [];
       }
-    } on SocketException catch (e)   {
-      log("Unexpected Error: $e");
 
-      return [];
-    }
   }
 }

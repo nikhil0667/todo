@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:todo/controller/add_task_store.dart';
+import 'package:todo/store/add_task_store.dart';
 import 'package:todo/utils/colors/color.dart';
 
 import '../../data/enum/priority.dart';
 import 'custom_text.dart';
 
 class ListItem extends StatelessWidget {
-  const ListItem({super.key, required this.index});
+  const ListItem({super.key, required this.index, required this.width});
 
   final int index;
+  final double width;
 
   @override
   Widget build(BuildContext context) {
@@ -22,6 +23,7 @@ class ListItem extends StatelessWidget {
         : Colors.green;
 
     return Container(
+      width: width,
       padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
       margin: .symmetric(horizontal: 20, vertical: 10),
       decoration: BoxDecoration(

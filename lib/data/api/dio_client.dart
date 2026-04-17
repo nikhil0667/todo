@@ -2,13 +2,13 @@ import 'package:dio/dio.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:todo/utils/constant/api_base_url.dart';
 
-class DioHandler {
+class DioClient {
   final Dio dio;
 
-  DioHandler()
+  DioClient()
     : dio = Dio(
         BaseOptions(
-          baseUrl: ApiBaseUrl.baseUrl,
+          baseUrl: ApiBaseUrl.postBaseUrl,
           connectTimeout: Duration(seconds: 5),
           receiveTimeout: Duration(seconds: 3),
         ),

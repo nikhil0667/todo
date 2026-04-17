@@ -40,16 +40,16 @@ abstract class _AddTaskStore with Store {
 
   void setupAutorun() {
     autorun((_) {
-      debugPrint("Total Count  :- $totalTask");
-      debugPrint("Total: ${taskList.length}");
-      debugPrint("Completed: ${taskList.where((e) => e.completed).length}");
+      print("Total Count  :- $totalTask");
+      print("Total: ${taskList.length}");
+      print("Completed: ${taskList.where((e) => e.completed).length}");
     });
   }
 
   void setupReaction(BuildContext context) {
     reaction<int>((_) => taskList.length, (count) {
       Message.showMessage(context, "Completed tasks: $count");
-      debugPrint("Completed tasks: $count");
+      print("Completed tasks: $count");
     });
   }
 }

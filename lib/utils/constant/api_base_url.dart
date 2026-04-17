@@ -1,3 +1,4 @@
-class AppBaseUrl {
-  static String baseUrl = "https://jsonplaceholder.typicode.com";
+class ApiBaseUrl {
+  static String postBaseUrl = "https://jsonplaceholder.typicode.com";
+  static String todoBaseUrl = "https://dummyjson.com";
 }

@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:todo/controller/add_task_controller.dart';
-import 'package:todo/controller/add_task_store.dart';
 import 'package:todo/data/enum/priority.dart';
-import 'package:todo/data/model/task_model.dart';
 import 'package:todo/utils/message.dart';
 
 class AddTaskService {
@@ -24,13 +22,13 @@ class AddTaskService {
       Message.showMessage(context, "Please Select Date");
     } else {
       if (AddTaskController.formKey.currentState!.validate()) {
-        taskStore.addTask(
-          TaskModel(
-            AddTaskController.titleController.text,
-            AddTaskController.dateController.text,
-            AddTaskController.priorityLevel,
-          ),
-        );
+        // taskStore.addTask(
+        //   TaskModel(
+        //     // AddTaskController.titleController.text,
+        //     // AddTaskController.dateController.text,
+        //     // AddTaskController.priorityLevel,
+        //   ),
+        // );
         AddTaskController.titleController.clear();
         AddTaskController.dateController.text = DateFormat(
           "MMMM dd,yyyy",
@@ -41,7 +39,7 @@ class AddTaskService {
     }
   }
 
-  static void removeTask(int index, BuildContext context) {
-    taskStore.removeTask(index, context);
-  }
+  // static void removeTask(int index, BuildContext context) {
+  //   todosRepository.removeTask(index, context);
+  // }
 }

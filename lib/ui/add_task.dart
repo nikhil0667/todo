@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:todo/controller/add_task_controller.dart';
 import 'package:todo/data/enum/priority.dart';
 import 'package:todo/data/service/add_task_service.dart';
@@ -19,92 +18,134 @@ class AddTask extends StatefulWidget {
 class _AddTaskState extends State<AddTask> {
   @override
   Widget build(BuildContext context) {
+    double width = MediaQuery.of(context).size.width;
+
+    double maxWidth = width < 600
+        ? width
+        : width < 1024
+        ? 600
+        : 700;
+
     AddTaskController.priorityLevel = Priority.low;
     return Scaffold(
       extendBodyBehindAppBar: false,
       backgroundColor: Color(0xfff9fafb),
       appBar: AppBar(
-        title: CustomText(
-          label: "Add New Task",
-          color: Colors.black,
-          fontWeight: .w500,
-          fontSize: 20,
+        automaticallyImplyLeading: false,
+        centerTitle: true,
+        title: SizedBox(
+          width: maxWidth,
+          child: Row(
+            spacing: 20,
+            crossAxisAlignment: .center,
+            mainAxisAlignment: .start,
+            children: [
+              IconButton(
+                onPressed: () => Navigator.pop(context),
+                icon: Icon(Icons.arrow_back),
+              ),
+              CustomText(
+                label: "Add New Task",
+                color: Colors.black,
+                fontWeight: .w500,
+                fontSize: 20,
+              ),
+            ],
+          ),
         ),
+
         backgroundColor: Colors.white,
       ),
       body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 30, vertical: 40),
-              margin: .all(20),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                color: Colors.white,
-                border: Border.all(color: Colors.grey, width: 0.3),
-              ),
-              child: Form(
-                key: AddTaskController.formKey,
-                child: Column(
-                  mainAxisSize: .min,
-                  crossAxisAlignment: .start,
-                  children: [
-                    CustomText(
-                      label: "Task Title",
-                      color: Colors.black,
-                      fontWeight: .w500,
-                      fontSize: 17.spMin,
-                    ),
-                    10.verticalSpace,
-                    CustomTextFormField(
-                      inputFormatters: [
-                        FilteringTextInputFormatter.allow(RegExp("[a-zA-Z]")),
-                        LengthLimitingTextInputFormatter(50),
-                      ],
-                      controller: AddTaskController.titleController,
-                      hintText: "Enter task title",
-                      validator: (value) =>
-                          FormValidators.blankValidator(value),
-                    ),
-                    25.verticalSpace,
-                    CustomText(
-                      label: "Due Dates",
-                      color: Colors.black,
-                      fontWeight: .w500,
-                      fontSize: 17.spMin,
-                    ),
-                    10.verticalSpace,
-
-                    CustomTextFormField(
-                      controller: AddTaskController.dateController,
-                      readOnly: true,
-                      hintText: "Enter task Date",
-                      validator: (p0) => FormValidators.blankValidator(p0),
-                      onTap: () => AddTaskService.showDate(context),
-                      prefixIcon: Icons.calendar_today_outlined,
-                    ),
-                    25.verticalSpace,
-                    CustomText(
-                      label: "Priority Level",
-                      color: Colors.black,
-                      fontWeight: .w500,
-                      fontSize: 17.spMin,
-                    ),
-
-                    10.verticalSpace,
-                    dropDownBox(),
-                  ],
-                ),
-              ),
-            ),
-            Padding(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: maxWidth),
+            child: Padding(
               padding: EdgeInsets.all(20),
-              child: CustomButton(
-                label: "Add Task",
-                onPressed: () => AddTaskService.addTask(context),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    width: double.infinity,
+                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 30),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      color: Colors.white,
+                      border: Border.all(color: Colors.grey, width: 0.3),
+                    ),
+                    child: Form(
+                      key: AddTaskController.formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CustomText(
+                            label: "Task Title",
+                            color: Colors.black,
+                            fontWeight: FontWeight.w500,
+                            fontSize: 16,
+                          ),
+                          SizedBox(height: 10),
+
+                          CustomTextFormField(
+                            inputFormatters: [
+                              FilteringTextInputFormatter.allow(
+                                RegExp("[a-zA-Z ]"),
+                              ),
+                              LengthLimitingTextInputFormatter(50),
+                            ],
+                            controller: AddTaskController.titleController,
+                            hintText: "Enter task title",
+                            validator: (value) =>
+                                FormValidators.blankValidator(value),
+                          ),
+
+                          SizedBox(height: 20),
+
+                          CustomText(
+                            label: "Due Dates",
+                            color: Colors.black,
+                            fontWeight: FontWeight.w500,
+                            fontSize: 16,
+                          ),
+                          SizedBox(height: 10),
+
+                          CustomTextFormField(
+                            controller: AddTaskController.dateController,
+                            readOnly: true,
+                            hintText: "Enter task Date",
+                            validator: (p0) =>
+                                FormValidators.blankValidator(p0),
+                            onTap: () => AddTaskService.showDate(context),
+                            prefixIcon: Icons.calendar_today_outlined,
+                          ),
+
+                          SizedBox(height: 20),
+
+                          CustomText(
+                            label: "Priority Level",
+                            color: Colors.black,
+                            fontWeight: FontWeight.w500,
+                            fontSize: 16,
+                          ),
+                          SizedBox(height: 10),
+
+                          dropDownBox(),
+                        ],
+                      ),
+                    ),
+                  ),
+
+                  SizedBox(height: 20),
+
+                  CustomButton(
+                    width: maxWidth,
+                    label: "Add Task",
+                    onPressed: () => AddTaskService.addTask(context),
+                  ),
+                ],
               ),
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -115,7 +156,7 @@ class _AddTaskState extends State<AddTask> {
       decoration: InputDecoration(
         hintText: "Select Priority Level",
 
-        hintStyle: TextStyle(color: Colors.grey),
+        hintStyle: TextStyle(color: Colors.grey, overflow: .ellipsis),
 
         counterText: "",
 

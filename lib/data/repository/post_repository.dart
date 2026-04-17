@@ -1,20 +1,13 @@
-import 'dart:developer';
-
 import '../api/api_service.dart';
-import '../model/Users.dart';
+import '../model/Posts.dart';
 
-class UserRepository {
+class PostRepository {
   final ApiService apiService;
 
-  UserRepository(this.apiService);
+  PostRepository(this.apiService);
 
-  Future<List<Users>> fetchUsers() async {
-    try {
-      List<Users> user = await apiService.getPosts();
-      return user;
-    } catch (e) {
-      log(e.toString());
-      return [];
-    }
+  Future<List<Posts>> fetchPosts() async {
+    List<Posts> user = await apiService.getPosts();
+    return user;
   }
 }
